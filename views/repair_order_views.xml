@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Repair Order Form View to Add Reset to Draft Button -->
+    <record id="view_repair_order_form_reset_draft" model="ir.ui.view">
+        <field name="name">repair.order.form.reset.draft</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <!-- Add Reset to Draft button in header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_reset_to_draft" 
+                        type="object" 
+                        string="Reset to Draft"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('state', '=', 'draft')]}"
+                        confirm="Are you sure you want to reset this Repair Order to Draft? This will cancel all related invoices and journal entries."/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
